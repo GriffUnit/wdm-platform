@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="p-7"><div className="skeleton h-16 w-2/3"/><div className="mt-7 grid gap-4 md:grid-cols-4">{Array.from({length:4},(_,index)=><div key={index} className="skeleton h-40"/>)}</div><div className="skeleton mt-7 h-96"/></div>;}

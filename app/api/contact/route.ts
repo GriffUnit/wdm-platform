@@ -1,0 +1,6 @@
+import { NextResponse } from "next/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { rateLimit, requestKey } from "@/lib/rate-limit";
+import { sanitizePlainText } from "@/lib/sanitize";
+import { contactSchema } from "@/lib/validation";
+export async function POST(request:Request){const limit=rateLimit(requestKey(request,"contact"),4,5*60_000);if(!limit.allowed)return NextResponse.json({error:"Too many messages. Please try again shortly."},{status:429,headers:{"Retry-After":String(limit.retryAfter)}});const parsed=contactSchema.safeParse(await request.json().catch(()=>null));if(!parsed.success)return NextResponse.json({error:parsed.error.issues[0]?.message??"Check your message."},{status:400});const supabase=createSupabaseAdminClient();if(!supabase)return NextResponse.json({error:"Contact storage is not configured yet."},{status:503});const{error}=await supabase.from("contact_submissions").insert({name:sanitizePlainText(parsed.data.name),email:parsed.data.email.toLowerCase(),phone:sanitizePlainText(parsed.data.phone),subject:sanitizePlainText(parsed.data.subject),message:sanitizePlainText(parsed.data.message),status:"new"});if(error)return NextResponse.json({error:"Your message could not be saved."},{status:500});return NextResponse.json({message:"Message received."},{status:201});}

@@ -1,0 +1,6 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { authorizeApi } from "@/lib/auth";
+import { sanitizePlainText } from "@/lib/sanitize";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+const schema=z.record(z.string().max(80),z.union([z.string().max(5000),z.boolean()]));export async function PATCH(request:Request){const user=await authorizeApi("admin");if(!user)return NextResponse.json({error:"Only administrators can change site settings."},{status:403});const parsed=schema.safeParse(await request.json().catch(()=>null));if(!parsed.success)return NextResponse.json({error:"Check the settings values."},{status:400});const values=Object.fromEntries(Object.entries(parsed.data).map(([key,value])=>[key,typeof value==="string"?sanitizePlainText(value):value]));const supabase=createSupabaseAdminClient();if(!supabase)return NextResponse.json({error:"Settings storage is not configured."},{status:503});const{error}=await supabase.from("site_settings").upsert({key:"site",value:values,updated_by:user.id,updated_at:new Date().toISOString()},{onConflict:"key"});return error?NextResponse.json({error:"Settings could not be saved."},{status:500}):NextResponse.json({success:true});}

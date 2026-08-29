@@ -1,0 +1,7 @@
+import { NextResponse } from "next/server";
+import { authorizeApi } from "@/lib/auth";
+import { updateTeaching } from "@/lib/admin-teachings";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { teachingSchema } from "@/lib/validation";
+export async function PATCH(request:Request,context:RouteContext<"/api/admin/teachings/[id]">){const user=await authorizeApi("author");if(!user)return NextResponse.json({error:"You are not authorized to edit teachings."},{status:403});const{id}=await context.params;const parsed=teachingSchema.safeParse(await request.json().catch(()=>null));if(!parsed.success)return NextResponse.json({error:parsed.error.issues[0]?.message??"Check the teaching fields."},{status:400});try{return NextResponse.json(await updateTeaching(id,parsed.data,user));}catch(error){return NextResponse.json({error:error instanceof Error?error.message:"Teaching could not be updated."},{status:500});}}
+export async function DELETE(_request:Request,context:RouteContext<"/api/admin/teachings/[id]">){const user=await authorizeApi("editor");if(!user)return NextResponse.json({error:"You are not authorized to delete teachings."},{status:403});const{id}=await context.params;const supabase=createSupabaseAdminClient();if(!supabase)return NextResponse.json({error:"Supabase administration is not configured."},{status:503});const{error}=await supabase.from("teachings").delete().eq("id",id);return error?NextResponse.json({error:"Teaching could not be deleted."},{status:500}):new NextResponse(null,{status:204});}

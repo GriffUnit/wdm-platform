@@ -1,0 +1,7 @@
+import type { Metadata } from "next";
+import { EventCard } from "@/components/event-card";
+import { PageHero } from "@/components/page-hero";
+import { getEvents } from "@/lib/data";
+import { eventIsPast } from "@/lib/utils";
+export const metadata:Metadata={title:"Events",description:"Join WDM gatherings, workshops, and discipleship events online and in person.",alternates:{canonical:"/events"}};
+export default async function EventsPage(){const events=await getEvents();const upcoming=events.filter((item)=>!eventIsPast(item.endsAt));const past=events.filter((item)=>eventIsPast(item.endsAt));return <><PageHero eyebrow="Gather with WDM" title={<>Learn, pray, and<br/><em className="text-gold">grow together.</em></>} description="Join Scripture-centred gatherings, workshops, and conversations designed to help disciples and churches flourish." compact/><section className="section-block shell"><p className="eyebrow">Coming up</p><h2 className="mt-3 font-display text-5xl font-semibold">Upcoming events</h2><div className="mt-9 grid gap-7">{upcoming.map((item,index)=><EventCard key={item.id} event={item} priority={index===0}/>)}</div>{past.length>0&&<div className="mt-20"><p className="eyebrow">From the archive</p><h2 className="mt-3 font-display text-4xl font-semibold">Past gatherings</h2><div className="mt-8 grid gap-7">{past.map((item)=><EventCard key={item.id} event={item}/>)}</div></div>}</section></>;}

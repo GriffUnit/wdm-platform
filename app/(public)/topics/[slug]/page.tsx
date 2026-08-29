@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PageHero } from "@/components/page-hero";
+import { TeachingCard } from "@/components/teaching-card";
+import { getTeachings, getTopicBySlug, getTopics } from "@/lib/data";
+type Props={params:Promise<{slug:string}>};export async function generateStaticParams(){return(await getTopics()).map((item)=>({slug:item.slug}));}export async function generateMetadata({params}:Props):Promise<Metadata>{const item=await getTopicBySlug((await params).slug);return item?{title:item.name,description:item.description,alternates:{canonical:`/topics/${item.slug}`}}:{title:"Topic not found"};}export default async function TopicDetail({params}:Props){const item=await getTopicBySlug((await params).slug);if(!item)notFound();const teachings=await getTeachings({topic:item.slug});return <><PageHero eyebrow="Teaching topic" title={item.name} description={item.description} compact/><section className="section-block shell"><p className="mb-8 text-xs text-muted">{teachings.length} teaching{teachings.length===1?"":"s"}</p><div className="grid gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">{teachings.map((teaching)=><TeachingCard key={teaching.id} teaching={teaching}/>)}</div></section></>;}

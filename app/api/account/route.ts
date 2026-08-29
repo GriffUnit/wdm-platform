@@ -1,0 +1,5 @@
+import { NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { profileSchema } from "@/lib/validation";
+export async function PATCH(request:Request){const user=await getCurrentUser();if(!user)return NextResponse.json({error:"Sign in to update your profile."},{status:401});const parsed=profileSchema.safeParse(await request.json().catch(()=>null));if(!parsed.success)return NextResponse.json({error:parsed.error.issues[0]?.message??"Check your profile."},{status:400});const supabase=createSupabaseAdminClient();if(!supabase)return NextResponse.json({error:"Profile storage is not configured."},{status:503});const{error}=await supabase.from("profiles").update({display_name:parsed.data.displayName,avatar_url:parsed.data.avatarUrl||null,updated_at:new Date().toISOString()}).eq("id",user.id);if(error)return NextResponse.json({error:"Profile could not be updated."},{status:500});return NextResponse.json({success:true});}

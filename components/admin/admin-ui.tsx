@@ -1,0 +1,7 @@
+import Link from "next/link";
+import type { LucideIcon } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+
+export function AdminPageHeader({eyebrow,title,description,action}:{eyebrow?:string;title:string;description?:string;action?:React.ReactNode}){return <div className="mb-7 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><div>{eyebrow&&<p className="eyebrow mb-2">{eyebrow}</p>}<h1 className="font-display text-4xl font-semibold sm:text-5xl">{title}</h1>{description&&<p className="mt-2 max-w-2xl text-sm text-muted">{description}</p>}</div>{action}</div>;}
+export function StatCard({label,value,detail,icon:Icon,href}:{label:string;value:string|number;detail:string;icon:LucideIcon;href:string}){return <Link href={href} className="rounded-[1.15rem] border border-line bg-card p-5 transition hover:-translate-y-0.5 hover:border-gold"><div className="flex items-center justify-between"><span className="grid size-9 place-items-center rounded-lg bg-soft text-gold"><Icon size={18}/></span><ArrowUpRight size={15} className="text-muted"/></div><p className="mt-5 font-display text-4xl font-semibold">{value}</p><p className="mt-1 text-xs font-bold">{label}</p><p className="mt-1 text-[10px] text-muted">{detail}</p></Link>;}
+export function StatusPill({status}:{status:string}){return <span className={`status-pill status-pill--${status}`}>{status.replace(/_/g," ")}</span>;}
