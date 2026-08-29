@@ -225,5 +225,6 @@ The visual language uses warm ivory, charcoal, muted gold, and deep olive; Cormo
 ---
 
 Built for the invitation: **Come and grow in the Word.**
-#   w d m - p l a t f o r m  
- 
+
+ 
+ 
