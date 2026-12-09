@@ -66,7 +66,7 @@ export function Account({
       </div>
     );
   return (
-    <div className="panel narrow">
+    <div className={login ? "studio-login" : "panel narrow"}>
       {!login && <h2>Account</h2>}
       <form
         onSubmit={(e) => {
@@ -95,12 +95,26 @@ export function Account({
             />
           </label>
         )}
-        <button disabled={busy}>{login ? "Sign in" : "Change email"}</button>
+        <button
+          className={login ? "studio-primary" : undefined}
+          disabled={busy}
+        >
+          {login ? "Sign in with email" : "Change email"}
+        </button>
       </form>
       {login ? (
-        <button disabled={busy} onClick={() => act("google")}>
-          Continue with Google
-        </button>
+        <>
+          <div className="studio-divider">
+            <span>or</span>
+          </div>
+          <button
+            className="studio-google"
+            disabled={busy}
+            onClick={() => act("google")}
+          >
+            Continue with Google
+          </button>
+        </>
       ) : (
         <form
           onSubmit={(e) => {

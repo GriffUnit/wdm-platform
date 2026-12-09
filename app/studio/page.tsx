@@ -7,7 +7,7 @@ import Editor from "./editor";
 import Report from "./report";
 import "./studio.css";
 export const metadata = {
-  title: "Publisher Studio | WDM",
+  title: "Publisher Studio",
   robots: { index: false, follow: false },
 };
 export const dynamic = "force-dynamic";
@@ -23,19 +23,59 @@ export default async function Studio({
 }) {
   const user = await getCurrentUser();
   const { tab, edit, q = "", status = "" } = await searchParams;
-  if (!user || user.role !== "admin")
+  if (!user)
+    return (
+      <main id="main" className="studio-entry">
+        <div className="studio-spread">
+          <section className="studio-cover" aria-labelledby="studio-title">
+            <div className="studio-imprint">
+              <span aria-hidden="true">W</span> Word Discipleship Movement
+            </div>
+            <div className="studio-cover-copy">
+              <span className="studio-kicker">Editorial workspace</span>
+              <h1 id="studio-title">
+                Publisher
+                <br />
+                <em>Studio</em>
+              </h1>
+              <p>
+                Prepare a teaching, continue a series, or see where your words
+                are being read.
+              </p>
+            </div>
+            <svg
+              className="studio-pages"
+              aria-hidden="true"
+              viewBox="0 0 400 115"
+              fill="none"
+            >
+              {Array.from({ length: 7 }, (_, i) => (
+                <path
+                  key={i}
+                  d={`M8 ${22 + i * 6} Q110 ${-9 + i * 5} 200 ${63 + i * 6} Q290 ${-9 + i * 5} 392 ${22 + i * 6}`}
+                  stroke="currentColor"
+                />
+              ))}
+            </svg>
+          </section>
+          <section className="studio-form-box" aria-labelledby="login-title">
+            <span className="studio-kicker">Administrator access</span>
+            <h2 id="login-title">Sign in</h2>
+            <p className="studio-intro">Use your WDM administrator account.</p>
+            <Account mode="login" />
+            <a className="studio-return" href="/">
+              ← Back to WDM
+            </a>
+          </section>
+        </div>
+      </main>
+    );
+  if (user.role !== "admin")
     return (
       <main className="publisher narrow">
-        <small>WDM · ADMINISTRATION</small>
         <h1>Publisher Studio</h1>
-        {user ? (
-          <>
-            <p>This account does not have administrator access.</p>
-            <Account mode="exit" />
-          </>
-        ) : (
-          <Account mode="login" />
-        )}
+        <p>This account does not have administrator access.</p>
+        <Account mode="exit" />
       </main>
     );
   const db = createSupabaseAdminClient();

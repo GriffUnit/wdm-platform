@@ -121,3 +121,216 @@
   height: 10px;
   background: linear-gradient(90deg, #c7e5cb, #285737);
 }
+
+.studio-entry {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5vw, 80px);
+  background: var(--background);
+  color: var(--foreground);
+}
+.studio-spread {
+  width: min(100%, 970px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line, #d8d4ca);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 18px 65px #0a213119;
+}
+.studio-cover {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(26px, 4vw, 52px);
+  background: linear-gradient(145deg, #193e60, #102f50 62%, #0c2540);
+  color: #fcf6e8;
+}
+.studio-imprint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+.studio-imprint > span {
+  font:
+    italic 24px Georgia,
+    serif;
+  border: 1px solid #dbbc7b99;
+  color: #efcf91;
+  border-radius: 50%;
+  width: 40px;
+  line-height: 38px;
+  text-align: center;
+}
+.studio-cover-copy {
+  margin: 50px 0 12px;
+}
+.studio-kicker {
+  font:
+    700 11px/1.5 var(--font-sans),
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+}
+.studio-cover .studio-kicker {
+  color: #f0d296;
+}
+.studio-cover h1,
+.studio-form-box h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+.studio-cover h1 {
+  font-size: clamp(54px, 6.7vw, 88px);
+  line-height: 0.91;
+  margin: 18px 0;
+}
+.studio-cover h1 em {
+  color: #f2d8a5;
+}
+.studio-cover-copy p {
+  max-width: 31ch;
+  line-height: 1.65;
+  color: #dae4ec;
+}
+.studio-pages {
+  width: 100%;
+  color: #d6b877;
+  opacity: 0.74;
+  margin-top: 20px;
+}
+.studio-form-box {
+  background: var(--card, #fffdfa);
+  padding: clamp(26px, 4vw, 52px);
+  align-self: stretch;
+}
+.studio-form-box .studio-kicker {
+  color: var(--muted, #606979);
+}
+.studio-form-box h2 {
+  font-size: 48px;
+  line-height: 1.1;
+  margin: 10px 0;
+}
+.studio-intro,
+.studio-return {
+  color: var(--muted, #58616a);
+  font-size: 14px;
+}
+.studio-login {
+  margin-top: 24px;
+}
+.studio-login label {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 16px;
+}
+.studio-login input {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  padding: 12px 14px;
+  color: inherit;
+  background: var(--background, transparent);
+  border: 1px solid var(--line, #acb5be);
+  border-radius: 9px;
+  min-height: 46px;
+}
+.studio-login :is(button, input):focus-visible,
+.studio-return:focus-visible {
+  outline: 3px solid #5299ca;
+  outline-offset: 3px;
+}
+.studio-login button {
+  width: 100%;
+  border-radius: 9px;
+  padding: 12px 18px;
+  min-height: 46px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.studio-login .studio-primary {
+  background: #194f79;
+  color: white;
+  border: 1px solid #194f79;
+}
+.studio-primary:hover {
+  filter: brightness(1.12);
+}
+.studio-login .studio-google {
+  background: #fff;
+  color: #263746;
+  border: 1px solid #bbc5cb;
+}
+.studio-login .studio-google:hover {
+  background: #f3f6f8;
+}
+.studio-login button:disabled {
+  opacity: 0.65;
+}
+.studio-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.studio-divider:before,
+.studio-divider:after {
+  content: "";
+  height: 1px;
+  background: var(--line, #cdd2d7);
+  flex: 1;
+}
+.studio-return {
+  display: inline-block;
+  margin-top: 22px;
+}
+.studio-login [role="status"]:not(:empty) {
+  padding: 10px 0;
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .studio-entry {
+    padding: 14px;
+  }
+  .studio-spread {
+    grid-template-columns: 1fr;
+  }
+  .studio-cover-copy {
+    margin: 17px 0 0;
+  }
+  .studio-cover h1 {
+    font-size: 40px;
+    margin: 5px 0;
+  }
+  .studio-cover h1 br:after {
+    content: " ";
+  }
+  .studio-cover h1 br {
+    display: none;
+  }
+  .studio-cover h1 em {
+    margin-left: 0.18em;
+  }
+  .studio-cover-copy p,
+  .studio-pages {
+    display: none;
+  }
+  .studio-form-box h2 {
+    font-size: 39px;
+  }
+  .studio-cover {
+    padding: 21px 25px;
+  }
+}
