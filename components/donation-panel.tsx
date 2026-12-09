@@ -1,31 +1,137 @@
 "use client";
-
-import { Check, HeartHandshake, Info, LockKeyhole } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
-
-const amounts = [25, 50, 100, 250];
-
+type Bank = {
+  ref: string;
+  bank: string;
+  account: string;
+  amount: string;
+  expires?: string;
+};
 export function DonationPanel() {
-  const [frequency, setFrequency] = useState<"one-time" | "monthly">("monthly");
-  const [amount, setAmount] = useState<number | "custom">(50);
-
+  const [amount, choose] = useState("50"),
+    [method, pick] = useState("momo"),
+    [busy, wait] = useState(false),
+    [note, say] = useState(""),
+    [bank, show] = useState<Bank | null>(null);
   return (
-    <div className="giving-panel rounded-[1.5rem] border border-line bg-card p-5 shadow-[0_28px_80px_rgba(4,36,76,.13)] sm:p-7">
-      <div className="flex items-center gap-3 border-b border-line pb-5"><span className="grid size-11 place-items-center rounded-xl bg-blue-pale text-gold"><HeartHandshake size={21}/></span><div><p className="font-display text-2xl font-semibold">Choose your gift</p><p className="text-xs text-muted">Giving checkout is not connected yet.</p></div></div>
-
-      <div className="mt-6 grid grid-cols-2 rounded-xl bg-soft p-1" role="group" aria-label="Giving frequency">
-        {(["one-time", "monthly"] as const).map((option) => <button key={option} type="button" aria-pressed={frequency === option} onClick={() => setFrequency(option)} className={cn("min-h-11 rounded-lg px-3 text-sm font-bold capitalize transition", frequency === option ? "bg-card text-gold shadow-sm" : "text-muted hover:text-foreground")}>{option === "one-time" ? "One-time" : "Monthly"}</button>)}
-      </div>
-
-      <fieldset className="mt-6"><legend className="form-label">Gift amount</legend><div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{amounts.map((value) => <button key={value} type="button" aria-pressed={amount === value} onClick={() => setAmount(value)} className={cn("relative min-h-12 rounded-xl border text-sm font-extrabold transition", amount === value ? "border-gold bg-blue-pale text-gold" : "border-line bg-background hover:border-gold")}><span aria-hidden>$</span>{value}{amount === value && <Check className="absolute right-2 top-2" size={12}/>}</button>)}</div></fieldset>
-
-      <label className="mt-4 block"><span className="form-label">Custom amount</span><span className="relative block"><span className="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-muted">$</span><input inputMode="decimal" min="1" aria-label="Custom gift amount" onFocus={() => setAmount("custom")} className={cn("form-control min-h-12 pl-8", amount === "custom" && "border-gold")} placeholder="Enter amount"/></span></label>
-
-      <label className="mt-4 block"><span className="form-label">Where should this gift help?</span><select className="form-control min-h-12" defaultValue="where-needed"><option value="where-needed">Where it is needed most</option><option value="teaching">Teaching & media</option><option value="outreach">Outreach & discipleship</option><option value="events">Gatherings & events</option></select></label>
-
-      <button type="button" className="btn-primary mt-6 w-full" disabled aria-describedby="giving-note"><LockKeyhole size={16}/>Giving checkout coming soon</button>
-      <p id="giving-note" className="mt-3 flex items-start gap-2 rounded-lg bg-blue-pale p-3 text-xs leading-5 text-muted"><Info className="mt-0.5 shrink-0 text-gold" size={14}/>This page is a design preview. No payment details are collected or processed at this stage.</p>
+    <div className="giving-panel rounded-3xl border border-line bg-card p-6 shadow-xl">
+      <p className="eyebrow">One-time gift · Ghana cedis</p>
+      <h2 className="font-display text-3xl mt-2">Support the ministry</h2>
+      {bank ? (
+        <section aria-live="polite">
+          <h3 className="font-display text-2xl mt-6">Pay by bank transfer</h3>
+          <p>Transfer exactly GH₵{bank.amount} using your bank app.</p>
+          <dl className="my-5">
+            <dt>Receiving bank</dt>
+            <dd>
+              <strong>{bank.bank}</strong>
+            </dd>
+            <dt>Account number</dt>
+            <dd>
+              <strong>{bank.account}</strong>
+            </dd>
+            {bank.expires && (
+              <>
+                <dt>Provider expiry</dt>
+                <dd>{bank.expires}</dd>
+              </>
+            )}
+          </dl>
+          <a className="btn-primary" href={"/donate/result?ref=" + bank.ref}>
+            Check payment status
+          </a>
+        </section>
+      ) : (
+        <form
+          className="mt-5 grid gap-4"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const f = new FormData(e.currentTarget);
+            wait(true);
+            say("");
+            try {
+              const r = await fetch("/api/giving/start", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  email: f.get("email"),
+                  pesewas: Math.round(Number(amount) * 100),
+                  method,
+                }),
+              });
+              const d = await r.json();
+              if (!r.ok) throw Error(d.error);
+              if (d.url) window.location.assign(d.url);
+              else show(d);
+            } catch (e) {
+              say(e instanceof Error ? e.message : "Unable to connect.");
+            } finally {
+              wait(false);
+            }
+          }}
+        >
+          <div className="flex flex-wrap gap-2">
+            {[25, 50, 100, 250].map((n) => (
+              <button
+                className="btn-secondary"
+                type="button"
+                aria-pressed={Number(amount) === n}
+                key={n}
+                onClick={() => choose(String(n))}
+              >
+                GH₵{n}
+              </button>
+            ))}
+          </div>
+          <label>
+            Gift amount (GHS)
+            <input
+              className="form-control"
+              type="number"
+              min="1"
+              max="1000000"
+              step=".01"
+              required
+              value={amount}
+              onChange={(e) => choose(e.target.value)}
+            />
+          </label>
+          <label>
+            Email address
+            <input
+              className="form-control"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+            />
+          </label>
+          <label>
+            Payment method
+            <select
+              className="form-control"
+              value={method}
+              onChange={(e) => pick(e.target.value)}
+            >
+              <option value="momo">Ghana mobile money</option>
+              <option value="bank">Bank transfer</option>
+            </select>
+          </label>
+          <p className="text-sm text-muted">
+            {method === "momo"
+              ? "Select your supported network and authorise the payment through Flutterwave."
+              : "Receive bank details for this gift, then transfer from your own bank account."}
+          </p>
+          <button className="btn-primary" disabled={busy}>
+            {busy
+              ? "Connecting…"
+              : method === "momo"
+                ? "Continue to mobile money"
+                : "Get bank transfer details"}
+          </button>
+          <p role="status">{note}</p>
+        </form>
+      )}
     </div>
   );
 }

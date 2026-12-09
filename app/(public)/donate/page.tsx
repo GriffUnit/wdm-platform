@@ -34,16 +34,16 @@ export default function DonatePage() {
 
       <section className="section-block shell">
         <div className="grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
-          <div><p className="eyebrow">What your generosity supports</p><h2 className="mt-4 font-display text-4xl font-semibold leading-none sm:text-5xl">Every gift helps make discipleship more accessible.</h2><p className="mt-5 text-sm leading-7 text-muted">WDM is committed to using generosity with care, focus, and gratitude. The areas below describe the work gifts are intended to support once giving is connected.</p></div>
+          <div><p className="eyebrow">What your generosity supports</p><h2 className="mt-4 font-display text-4xl font-semibold leading-none sm:text-5xl">Every gift helps make discipleship more accessible.</h2><p className="mt-5 text-sm leading-7 text-muted">WDM is committed to using generosity with care, focus, and gratitude. The areas below describe the work your gifts support.</p></div>
           <div className="grid gap-3 sm:grid-cols-2">{impact.map(([Icon, title, copy]) => { const ImpactIcon = Icon as typeof BookOpen; return <div key={title as string} className="rounded-xl border border-line bg-card p-5"><span className="grid size-10 place-items-center rounded-lg bg-blue-pale text-gold"><ImpactIcon size={18}/></span><h3 className="mt-4 font-display text-2xl font-semibold">{title as string}</h3><p className="mt-2 text-xs leading-6 text-muted">{copy as string}</p></div>; })}</div>
         </div>
       </section>
 
       <section className="border-y border-line bg-card">
         <div className="shell grid gap-7 py-12 md:grid-cols-3">
-          <div><ShieldCheck className="text-gold"/><h2 className="mt-4 font-display text-2xl font-semibold">Responsible stewardship</h2><p className="mt-2 text-sm leading-6 text-muted">Clear ministry priorities and thoughtful oversight will guide how every future gift is used.</p></div>
+          <div><ShieldCheck className="text-gold"/><h2 className="mt-4 font-display text-2xl font-semibold">Responsible stewardship</h2><p className="mt-2 text-sm leading-6 text-muted">Clear ministry priorities and thoughtful oversight will guide how every gift is used.</p></div>
           <div><HeartHandshake className="text-gold"/><h2 className="mt-4 font-display text-2xl font-semibold">No pressure</h2><p className="mt-2 text-sm leading-6 text-muted">Giving is always voluntary. We want generosity to be prayerful, joyful, and never manipulative.</p></div>
-          <div><Mail className="text-gold"/><h2 className="mt-4 font-display text-2xl font-semibold">Alternative giving</h2><p className="mt-2 text-sm leading-6 text-muted">For future bank transfer, legacy, or organizational giving enquiries, contact our team directly.</p><Link href="/contact" className="mt-3 inline-flex text-sm font-bold text-gold">Contact WDM</Link></div>
+          <div><Mail className="text-gold"/><h2 className="mt-4 font-display text-2xl font-semibold">Alternative giving</h2><p className="mt-2 text-sm leading-6 text-muted">For legacy or organizational giving enquiries, contact our team directly.</p><Link href="/contact" className="mt-3 inline-flex text-sm font-bold text-gold">Contact WDM</Link></div>
         </div>
       </section>
 
@@ -51,3 +51,4 @@ export default function DonatePage() {
     </>
   );
 }
+
