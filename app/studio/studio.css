@@ -1,0 +1,123 @@
+.publisher {
+  max-width: 1380px;
+  margin: auto;
+  padding: clamp(18px, 4vw, 64px);
+  line-height: 1.55;
+}
+.publisher h1,
+.publisher h2,
+.publisher h3 {
+  font-family: var(--font-display), Georgia, serif;
+  line-height: 1.12;
+  margin: 8px 0 14px;
+  font-weight: 600;
+}
+.publisher h1 {
+  font-size: clamp(34px, 5vw, 60px);
+}
+.publisher h2 {
+  font-size: 30px;
+}
+.publisher h3 {
+  font-size: 23px;
+}
+.publisher small {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+}
+.publisher .bar,
+.publisher nav {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 18px 0;
+}
+.publisher nav {
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+.publisher nav a {
+  padding: 12px 0;
+  font-weight: bold;
+}
+.publisher nav [aria-current] {
+  border-bottom: 3px solid currentColor;
+}
+.publisher .entry {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.publisher .grow {
+  flex: 1 1 300px;
+  overflow-wrap: anywhere;
+}
+.publisher.narrow,
+.publisher .narrow {
+  max-width: 550px;
+  margin: 5vh auto;
+}
+.publisher .panel {
+  border: 1px solid var(--line);
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--card);
+}
+.publisher :is(.panel, .bar) :is(input, select),
+.publisher input[type="file"] {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  max-width: 100%;
+}
+.publisher .panel input {
+  width: 100%;
+  display: block;
+  margin: 5px 0 14px;
+}
+.publisher :is(.panel, .bar) button {
+  background: var(--olive);
+  color: var(--ivory);
+  padding: 10px 17px;
+  border-radius: 999px;
+  margin: 6px 0;
+  cursor: pointer;
+}
+.publisher .bar .remove {
+  color: #ba4137;
+  background: transparent;
+}
+.publisher table {
+  width: 100%;
+  text-align: left;
+  margin: 18px 0;
+}
+.publisher td,
+.publisher th {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.publisher .world-map {
+  width: 100%;
+  max-height: 450px;
+}
+.publisher .map-caption,
+.publisher .map-legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.publisher .map-note {
+  font-size: 12px;
+}
+.publisher .map-gradient {
+  display: inline-block;
+  width: 75px;
+  height: 10px;
+  background: linear-gradient(90deg, #c7e5cb, #285737);
+}
